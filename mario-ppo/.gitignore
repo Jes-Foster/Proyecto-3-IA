@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# ROM del usuario (no se versiona)
+roms/*.nes
+
+# Artefactos de entrenamiento
+checkpoints/*.pt
+logs/*.jsonl
+logs/*.json
+logs/*.png
+logs/*.log
+*.mp4
+phase1/

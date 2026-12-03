@@ -1,0 +1,36 @@
+[project]
+name = "mario-ppo"
+version = "0.1.0"
+description = "PPO desde cero para Super Mario Bros 1-1 con stable-retro y panel en vivo"
+readme = "README.md"
+authors = [
+    { name = "senchpimy", email = "senchpimy@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "imageio>=2.38.2",
+    "imageio-ffmpeg>=0.8.2",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "stable-retro>=1.0.2",
+    "torch==2.10.0+cpu",
+    "tqdm>=4.70.1",
+]
+
+[project.scripts]
+mario-ppo = "mario_ppo:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+# PyTorch CPU desde su indice oficial. ROCm se probó pero el wheel de 4.5 GiB
+# no terminó dentro del timebox de 10 min; ver README.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
