@@ -3,6 +3,17 @@ PROYECTO MARIO IA — PPO
 
 CONTENIDO
 ---------
+
+mario-neat/
+    Port a Python del algoritmo NEAT de MarI/O (SethBling) con emulación
+    real (stable-retro / QuickNES).
+    - src/mario_neat/   : config, neat, sensors, env, trainer, plot, cli
+    - retro_train.py    : entrenador con stable-retro + QuickNES + vídeo
+    - cores/            : quicknes_libretro.so + quicknes.json (compilados)
+    - data/retro/       : checkpoints (mejor y último), savestate del 1-1,
+                          métricas CSV, logs y panel de la red
+    - README.md         : explicación completa
+
 mario-ppo/
     Agente PPO con CNN (PyTorch) entrenado con QuickNES.
     - src/mario_ppo/    : env, model, ppo, plotting, watch, cli
