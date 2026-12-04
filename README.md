@@ -23,6 +23,14 @@ Este paquete no incluye la ROM de Super Mario Bros. Coloca tu copia como:
 
 CÓMO EJECUTAR
 -------------
+
+NEAT:
+    cd mario-neat
+    uv sync
+    uv run --with stable-retro python retro_train.py --resume \
+        --save-dir data/retro --workers 16 --core quicknes --plot live
+    uv run --with stable-retro python retro_train.py --watch --core quicknes
+
 PPO:
     cd mario-ppo
     uv sync
